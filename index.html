@@ -329,6 +329,62 @@
 #motion.resume:before{width:0;height:0;border:6px solid transparent;border-left:9px solid #17567c;border-right:0;margin-left:2px}
 @media(prefers-reduced-motion:reduce){#motion{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Crystal reef: the reflections live under the labels and never take input. */
+.lagoon{background:
+ radial-gradient(ellipse at 22% -3%,#fff 0%,#a6f9ff 13%,transparent 41%),
+ radial-gradient(ellipse at 86% 87%,#39f5d7 0%,transparent 54%),
+ radial-gradient(ellipse at 47% 100%,#82fbff,transparent 55%),
+ linear-gradient(147deg,#0379cc,#12c5e7 43%,#0086c2 80%,#006aae)}
+.lagoon:after{background:linear-gradient(148deg,transparent 12%,#ff84eb24 13%,#fffab062 14%,#8fffea55 15%,transparent 17%);box-shadow:inset 0 4px 18px #0050864f,inset 0 -3px 11px #0484a65c}
+.seabed{position:absolute;left:-60%;width:220%;height:77%;bottom:0;transform-origin:center bottom;transform:perspective(670px) rotateX(63deg);mask-image:linear-gradient(transparent 15%,#000 80%);opacity:.29;pointer-events:none}
+.surface{opacity:.95;height:32%}
+.tide{opacity:.61}.tide.back{opacity:.46}
+.foam.pearl{border:1.5px solid #fffe;box-shadow:inset -1px -2px 0 #fff9,inset 3px 2px 5px #0454b077,0 3px 6px #006da75e,inset -3px -4px 3px #6dffed96}
+.foam[data-finish=halo]{box-shadow:inset 1px -2px 3px white,0 0 6px #fffbbf99}
+.foam[data-finish=opal]{background:radial-gradient(ellipse at 68% 78%,#fff,transparent 13%),radial-gradient(circle at 50% 50%,#139aefb0 18%,#28b0dabb 55%,transparent 66%),conic-gradient(from 38deg,#fffabd,#70fbff,#7caff8,#ff97df,#fffda3,#8bf8ff,#ffc2ff,#fffabd)}
+.node{--deep:#0066ac;--low:#32d5f4}
+.node.root{--deep:#004ab3;--low:#03bfea}
+.node.tint1{--deep:#018670;--low:#4bf1b8}
+.node.tint2{--deep:#1952c3;--low:#66c4ff}
+.node.tint3{--deep:#7448c6;--low:#d2a1ff}
+.skin{background:
+ radial-gradient(ellipse 26% 9% at 51% 91%,white,transparent 94%),
+ radial-gradient(ellipse 60% 52% at 50% 51%,#fdfffff2 12%,#f9ffffb8 45%,transparent 77%),
+ radial-gradient(circle,transparent 56%,#fffd 58%,transparent 59.5%,var(--deep) 65%,#dcffff 69%,white 71%),
+ radial-gradient(ellipse at 46% 66%,var(--hi),var(--low) 52%,var(--deep) 76%);
+ border:1.5px solid #eaffff;
+ box-shadow:inset 0 2px 1px white,inset 0 -2px 1px #fff9,0 0 0 1px #025a9966,0 8px 12px -5px #024e8d70,0 15px 25px -12px #0063a372}
+.skin:before{mask-image:radial-gradient(circle,transparent 49%,#0004 52%,#000c 56%,transparent 59%,#0007 64%,transparent 68%)}
+.skin:after{background:
+ radial-gradient(ellipse 52% 45% at 48% 48%,transparent 91%,#ffffffbe 93%,transparent 97%),
+ radial-gradient(ellipse 10% 5% at 29% 13%,white 20%,transparent 94%),
+ radial-gradient(ellipse 3% 4% at 14% 30%,white 48%,transparent),
+ radial-gradient(ellipse 5% 2% at 60% 92%,#fff 50%,transparent),
+ radial-gradient(ellipse 4% 9% at 91% 63%,white 4%,transparent 96%)}
+.skin .facet{inset:4% 7% 5% 4%;border:0;border-right:3px solid white;border-bottom:5px solid #ffffffc9;mask-image:conic-gradient(transparent 16%,#000 21%,transparent 29%,#000 35%,#000 49%,transparent 54%)}
+.glint{inset:4% 15% 63% 10%;transform:rotate(-14deg);border-top:3px solid white;background:linear-gradient(173deg,white 2%,#ffffff77 33%,#fff1 76%);box-shadow:inset 0 4px 6px #ffffffe3}
+.glint:before{inset:9% 46% 70% 10%;background:white;box-shadow:0 0 7px 3px #fff9}
+.glint:after{right:-10%;top:56%;height:90%;width:6%;background:linear-gradient(white,#fff1);transform:rotate(-9deg)}
+.node .star{width:19%;top:7%;left:14%}
+.node.root .star{width:22%;top:4%;left:13%}
+.bubbleName,.bubbleYear,.recordKind{text-shadow:0 1px 0 white,0 0 4px #fff9}
+.current .clearcoat{--alpha:1;--thickness:1.9}
+.current .returnLight{--alpha:.85;--thickness:1.5}
+#shoals .clearcoat{opacity:1;stroke-width:1.9}
+#shoals .returnLight{opacity:.85;stroke-width:1.5}
+.labelEdge text{font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;text-shadow:0 1px 0 white}
+.wordmark{flex:none;text-shadow:none;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 0 5px #d6ffffd9)}
+.wordmark svg{flex:none}
+.wordmark h1{white-space:nowrap;text-shadow:none}
+.wordmark p{font:750 .78rem/1.1 'Trebuchet MS',system-ui,sans-serif;letter-spacing:0;text-transform:none;margin-top:2px;max-width:28ch;text-wrap:balance;color:#053963}
+.chooser,.finder,.tray{background:
+ radial-gradient(ellipse at 26% -1%,#fff,transparent 46%),
+ linear-gradient(179deg,#f5ffffeb,#c6f4ffed 45%,#8ed4f4e0 48%,#cafdffed 88%,white);
+ box-shadow:0 0 0 1px white,inset 0 2px 2px 1px white,inset 0 -3px 4px #138ec68f,0 6px 14px -5px #03407899}
+.tray button,.key{box-shadow:inset 0 2px 2px white,inset 0 -3px 3px #00599866,inset 0 0 0 2px #ffffff70,0 1px 2px #005895ab,0 0 0 1px white}
+@media(max-width:1070px){.wordmark p{font-size:.65rem}.wordmark h1{font-size:clamp(1.5rem,3vw,1.95rem)}}
+@media(max-width:700px){.wordmark p{font-size:.63rem;padding-left:2px}.wordmark h1{font-size:1.64rem}}
+@media(max-height:550px){.wordmark h1{font-size:1.25rem}}
 </style></head>
 <body>
 <main>
@@ -342,12 +398,16 @@
     <linearGradient id="orbit"><stop stop-color="#2cb89e"/><stop offset=".31" stop-color="#e6ff9e"/><stop offset=".69" stop-color="#a2f719"/><stop offset="1" stop-color="#048671"/></linearGradient>
    </defs>
    <circle cx="42" cy="42" r="32" fill="url(#planet)" stroke="#198ade"/>
+   <g fill="none" stroke="#e9ffff" stroke-width="1.45" opacity=".9" transform="rotate(-17 42 42)">
+    <ellipse cx="42" cy="42" rx="15" ry="31.5"/>
+    <path d="M42 10v64M10 42h64M15 25Q42 33 69 25M15 59Q42 51 69 59"/>
+   </g>
    <ellipse cx="39" cy="27" rx="25" ry="14" transform="rotate(-14 39 27)" fill="url(#reflect)"/>
    <path d="M15 41C-32 100 113 19 68 20C120 11 -28 113 15 41" stroke="#fff" stroke-width=".7" fill="url(#orbit)"/>
-   <circle cx="70" cy="10" r="7" fill="url(#planet)" stroke="white"/>
+   <path d="M54 43v29h3v-3h3v-3h3v6h3v6h8v-6h-3v-6h-3v-4h11v-3h-4v-3h-4v-3h-4v-3h-4v-3h-4v-4Z" fill="white" stroke="#003260" stroke-linejoin="round" stroke-width="2.5"/>
    <path d="M21 4L24 18L36 21L24 24L21 38L18 24L6 21L18 18Z" fill="white"/>
   </svg>
-  <div><h1>AAO Explorer</h1><p>Department family tree</p></div>
+  <div><h1>AAO Explorer</h1><p>The family tree of Australian Government departments</p></div>
  </div>
  <div id="filters"><label class="chooser" id="chooser" hidden><span>Current department</span><span id="choice" aria-hidden="true"></span><select id="department"></select></label>
   <div id="finder" class="finder" hidden>
@@ -369,6 +429,15 @@
    <mask id="waterMask"><rect width="100%" height="100%" fill="url(#sunlight)"/></mask>
   </defs>
   <g mask="url(#waterMask)"><path fill="url(#caustics)" d="M0 0H1140V170H0Z"/><path d="M0 26Q194 4 327 32T732 26T1140 21V0H0Z" fill="#fff" opacity=".7"/></g>
+ </svg>
+ <svg aria-hidden="true" class="seabed" width="100%" height="100%">
+  <defs>
+   <pattern id="reefLight" width="360" height="152" patternUnits="userSpaceOnUse" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 16Q50 37 81 23T169 16Q221 3 260 17T360 16M0 97Q41 107 54 83T138 74Q165 85 193 76T280 101Q317 87 360 97M33 0Q45 22 81 23Q75 57 54 83Q93 103 80 126Q32 138 33 152M208 0Q202 9 169 16Q119 46 138 74Q119 110 80 126Q150 121 173 132L208 152M272 0Q260 8 260 17Q275 57 280 101Q266 135 272 152M193 76Q233 95 173 132Q220 134 267 124M260 17Q248 40 193 76" stroke-width="3.6"/>
+    <path d="M28 19Q56 30 85 21M118 38Q141 21 169 16M280 101Q311 88 335 94M57 78Q53 90 40 96M80 126Q121 119 145 125M213 135Q241 131 267 124M191 77Q204 79 205 91" stroke-width="4"/>
+   </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#reefLight)"/>
  </svg>
  <svg class="tide back" viewBox="0 0 1000 600" preserveAspectRatio="none">
   <defs><linearGradient id="spectrum"><stop stop-color="#81e8ff"/><stop offset=".27" stop-color="#c698ff"/><stop offset=".45" stop-color="#ffadec"/><stop offset=".6" stop-color="#fff8a7"/><stop offset=".8" stop-color="#82feda"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
