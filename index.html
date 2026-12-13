@@ -758,7 +758,7 @@
  <div class="tray" role="group" aria-label="Explore the family tree">
   <button class="glass" id="older" aria-label="Older departments"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4L5 10L12 16"/></svg><span>Older</span></button>
   <button class="glass" id="newer" aria-label="Newer departments"><span>Newer</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4L15 10L8 16"/></svg></button>
-  <button class="glass mode" id="timelineMode" aria-pressed="true">Timeline</button><button class="glass mode" id="deepMode" aria-pressed="false">Deep Dive</button><button class="glass" id="minus" aria-label="Zoom out">−</button>
+  <button class="glass mode" id="deepMode" aria-pressed="false">Deep Dive</button><button class="glass" id="minus" aria-label="Zoom out">−</button>
   <button class="glass" id="plus" aria-label="Zoom in">+</button>
   <button class="glass" id="motion" aria-label="Pause motion" title="Pause motion"></button>
   <button class="glass" id="scenery" type="button" aria-pressed="true" aria-label="Sunny Hills scenery" title="Toggle Sunny Hills scenery"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.1"/><path d="M10 1.6v2m0 12.8v2M1.6 10h2m12.8 0h2M4.06 4.06l1.42 1.42m9.04 9.04 1.42 1.42m0-11.88-1.42 1.42m-9.04 9.04-1.42 1.42"/></svg><span>Sunny Hills</span></button>
@@ -1404,7 +1404,7 @@ for(const name of ['pointerdown','keydown','wheel','input'])
 
 function mode(on){
  const c=lensCam;resetIdleOrbit();c.dive=on;c.targetX=on?.235:0;c.targetY=on?-.09:0;
- $('timelineMode').setAttribute('aria-pressed',String(!on));$('deepMode').setAttribute('aria-pressed',String(on));
+ $('deepMode').setAttribute('aria-pressed',String(on));
 
  $('app').classList.toggle('orbiting',on);
  VP.style.touchAction=on&&isPhone()?'pan-y pinch-zoom':'';
@@ -1414,7 +1414,7 @@ function showHint(){
  const short=isPhone();
  $('state').textContent=(tracking?'Dated records · ':'')+(lensCam.dive?(short?'Swipe sideways to orbit · Scroll for earlier':(sunny?'Drag scenery':'Drag water')+' to orbit · Scroll for earlier · Tap for details'):(short?'Scroll down for earlier · Drag or tap bubbles':'Scroll left for earlier · Drag bubbles · Select for details'));
 }
-$('lessLab').onclick=()=>zoom(-.13);$('moreLab').onclick=()=>zoom(.13);$('timelineMode').onclick=()=>mode(false);$('deepMode').onclick=()=>mode(true);
+$('lessLab').onclick=()=>zoom(-.13);$('moreLab').onclick=()=>zoom(.13);$('deepMode').onclick=()=>mode(true);
 VP.addEventListener('pointerdown',e=>{
  if(!lensCam.dive||e.button!==0||e.target.closest('button,.labelEdge'))return;
  const c=lensCam;
