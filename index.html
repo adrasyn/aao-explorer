@@ -2,15 +2,15 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AAO Explorer • Department Family Tree</title>
-<link rel="canonical" href="https://aaoexplorer.wlsn.me/">
+<title>AAO Explorer · Commonwealth</title>
+<link rel="canonical" href="https://aaoexplorer.wlsn.me/cth">
 <meta name="description" content="The family tree of Australian Government departments">
 <meta property="og:site_name" content="AAO Explorer">
 <meta property="og:title" content="AAO Explorer">
 <meta property="og:description" content="The family tree of Australian Government departments">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_AU">
-<meta property="og:url" content="https://aaoexplorer.wlsn.me/">
+<meta property="og:url" content="https://aaoexplorer.wlsn.me/cth">
 <meta property="og:image" content="https://aaoexplorer.wlsn.me/aao-explorer-share-web-edition.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -683,7 +683,21 @@
  background:conic-gradient(from 18deg,#00dcff00,#6cffeb80,#9566ff8a,#ff71ca82,#fcffa4ad,#47fdff7d,#8c6aff92,#00dcff00);
  -webkit-mask:radial-gradient(circle,transparent 57%,#000 68%,transparent 73%);
  mask:radial-gradient(circle,transparent 57%,#000 68%,transparent 73%)}
-</style></head>
+.wordmark-row{display:flex;align-items:center;gap:clamp(5px,.6vw,9px);white-space:nowrap}
+.wordmark:has(.jurisdiction[open]){position:relative;z-index:4}
+.jurisdiction{position:relative;pointer-events:auto;flex:none;text-align:left;color:#073954;-webkit-text-fill-color:#073954;line-height:1.16}
+.jurisdiction summary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:27px;padding:4px 8px;border:1px solid #3681a4;border-radius:30px;background:linear-gradient(#fff,#c9f2ff 44%,#86cdea 49%,#e0f8ff);box-shadow:inset 0 1px 2px white,0 1px 3px #15425f54;font:850 clamp(.69rem,1.14vw,.91rem)/1.04 system-ui,sans-serif;letter-spacing:.045em;cursor:pointer;list-style:none;touch-action:manipulation;text-shadow:0 1px white}
+.jurisdiction summary::-webkit-details-marker{display:none}
+.jurisdiction summary::after{content:'';inline-size:5px;block-size:5px;border:solid #184e72;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin-top:-3px}
+.jurisdiction[open] summary::after{transform:rotate(225deg);margin-top:2px}
+.jurisdiction summary:focus-visible{outline:2px solid #0a4e83;outline-offset:3px}
+.jurisdiction nav{position:absolute;z-index:20;inset-block-start:calc(100% + 9px);inset-inline-end:0;min-inline-size:176px;padding:5px;white-space:nowrap;border:1px solid #3b8eaf;border-radius:17px;background:linear-gradient(#f8fefffa,#bde9fff5);box-shadow:inset 0 1px 2px white,0 1px 0 1px #fff9,0 8px 24px #03395753;backdrop-filter:blur(10px);font:650 .84rem/1.2 system-ui,sans-serif}
+.jurisdiction nav :is(a,span){display:flex;align-items:center;gap:8px;padding:9px 10px;min-height:37px;border-radius:11px;color:#0d4268;text-decoration:none}
+.jurisdiction nav strong{display:inline-block;min-inline-size:33px}
+.jurisdiction nav a[aria-current]{background:#e8fcffcc}
+.jurisdiction nav a:is(:hover,:focus-visible){background:#fff;box-shadow:inset 0 0 0 1px #7fbbd6}
+@media(max-width:700px){.jurisdiction summary{min-height:26px;padding-inline:7px}.wordmark-row{gap:4px}}
+</style><script>if(location.pathname==='/'||location.pathname==='/cth/'||location.pathname==='/cth.html')history.replaceState(null,'','/cth'+location.search+location.hash);</script></head>
 <body>
 <main>
 <div class="workbench" id="app" data-scenery="sunny" hidden>
@@ -705,7 +719,7 @@
    <path d="M54 43v29h3v-3h3v-3h3v6h3v6h8v-6h-3v-6h-3v-4h11v-3h-4v-3h-4v-3h-4v-3h-4v-3h-4v-4Z" fill="white" stroke="#003260" stroke-linejoin="round" stroke-width="2.5"/>
    <path d="M21 4L24 18L36 21L24 24L21 38L18 24L6 21L18 18Z" fill="white"/>
   </svg>
-  <div><h1>AAO Explorer</h1><p>The family tree of Australian Government departments</p></div>
+  <div><div class="wordmark-row"><h1>AAO Explorer</h1><details class="jurisdiction" id="jurisdiction"><summary aria-label="Choose jurisdiction, Commonwealth selected">C’TH</summary><nav aria-label="Explorer jurisdictions"><a href="/vic"><strong>VIC</strong> Victoria</a><a href="/cth" aria-current="page"><strong>C’TH</strong> Commonwealth</a></nav></details></div><p>The family tree of Australian Government departments</p></div>
  </div>
 <div class="mobileTools"><button id="lessLab" class="glass" aria-label="Zoom out">−</button><button id="moreLab" class="glass" aria-label="Zoom in">+</button></div>
  <div id="filters"><label class="chooser" id="chooser" hidden><span>Current department</span><span id="choice" aria-hidden="true"></span><select id="department"></select></label>
@@ -1382,10 +1396,10 @@ landscape.addEventListener('load',()=>{
  document.querySelector('.sunny-backdrop').style.backgroundImage='url("'+landscape.src+'")';
  if(sunny)queuePaint();
 });
-landscape.src='./sunny-hills.jpg';
+landscape.src='/sunny-hills.jpg';
 $('scenery').addEventListener('click',()=>{
  sunny=!sunny;
- if(sunny&&!landscape.hasAttribute('src'))landscape.src='./sunny-hills.jpg';
+ if(sunny&&!landscape.hasAttribute('src'))landscape.src='/sunny-hills.jpg';
  $('app').dataset.scenery=sunny?'sunny':'aquarium';
  $('scenery').setAttribute('aria-pressed',String(sunny));
  showHint();queuePaint();
@@ -2898,4 +2912,7 @@ if(renderReef&&!$('deepMode').disabled){
  mode(true);lensCam.amount=1;lensCam.az=lensCam.targetX;lensCam.el=lensCam.targetY;
 }
 reset();
+const jurisdiction=$('jurisdiction');
+document.addEventListener('pointerdown',event=>{if(jurisdiction.open&&!jurisdiction.contains(event.target))jurisdiction.open=false;});
+jurisdiction.addEventListener('keydown',event=>{if(event.key==='Escape'&&jurisdiction.open){event.preventDefault();jurisdiction.open=false;jurisdiction.querySelector('summary').focus();}});
 </script></body></html>
